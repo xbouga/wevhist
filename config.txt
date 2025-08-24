@@ -1,0 +1,174 @@
+# Configuration YODA SEND MIX SMTP V4.3 - ROTATION FORCÉE
+# ================================================================
+
+# PARAMÈTRES DE SÉCURITÉ
+# ================================================================
+SECURITY_CODE=post
+
+# MODE D'ENVOI - SÉLECTION DU MODE PRINCIPAL
+# ================================================================
+# Mode authentification SMTP (recommandé pour de gros volumes)
+USE_AUTH_MODE=true
+# Mode serveur SMTP fixe (mode classique)
+USE_FIXED_SMTP=false
+
+# CONFIGURATION MODE AUTHENTIFICATION SMTP V4.3
+# ================================================================
+# Fichier contenant les comptes SMTP (format: email:password:smtp_server)
+SMTP_ACCOUNTS_FILE=smtp.txt
+# Serveur SMTP automatique ou manuel
+AUTH_SMTP_SERVER=AUTO
+AUTH_SMTP_PORT=587
+# Nombre maximum de comptes SMTP actifs simultanément
+MAX_ACTIVE_SMTP=20
+
+# NOUVEAUTÉ V4.3 - MODES DE ROTATION DES COMPTES SMTP
+# ================================================================
+# Mode séquentiel (true) : Un compte SMTP différent par email
+# Mode simultané (false) : Plusieurs comptes SMTP en parallèle
+USE_SEQUENTIAL_MODE=true
+# Nombre de comptes SMTP simultanés (si mode simultané activé)
+MAX_SIMULTANEOUS_SMTP=20
+# MODE BCC (Envoi par lots)
+# ================================================================
+# Activer le mode BCC (envoi par lots)
+USE_BCC_MODE=true
+# Adresse TO visible pour le mode BCC
+BCC_TO_ADDRESS=etudesnotarial@notaire.fr
+BCC_TO_NAME=
+# Nombre de destinataires par lot BCC
+BCC_BATCH_SIZE=50
+
+# CONFIGURATION DU MODE NORMAL (SMTP FIXE)
+# ================================================================
+# Serveur SMTP fixe
+SMTP_SERVER=smtp.vialis.net
+SMTP_PORT=25
+
+# CONFIGURATION PROXY (OPTIONNEL)
+# ================================================================
+# Utiliser un proxy SOCKS5
+USE_PROXY=true
+PROXY_HOST=127.0.0.1
+PROXY_PORT=30000
+
+# ROTATION DES PORTS PROXY
+# ================================================================
+# Activer la rotation des ports
+PORT_ROTATE=false
+# Plage de ports à utiliser
+PORT_RANGE_START=30000
+PORT_RANGE_END=30010
+# Nombre d'emails avant rotation de port
+EMAILS_PER_PORT_ROTATION=50
+# Nombre d'erreurs avant rotation de port
+ERRORS_PER_PORT_ROTATION=2
+# Erreurs consécutives max avant rotation forcée
+MAX_CONSECUTIVE_ERRORS=2
+
+# CONFIGURATION DES EXPÉDITEURS
+# ================================================================
+# Nom de l'expéditeur
+SENDER_NAME= Mffre
+# Inclure le domaine dans le nom de l'expéditeur
+INCLUDE_DOMAIN_IN_SENDER_NAME=false
+
+# Mode de génération des usernames
+# FIXED_SINGLE : Utilisateur fixe unique
+# RANDOM_GENERATED : Génération aléatoire
+# FIXED_MULTIPLE : Rotation entre utilisateurs fixes (fichier user_fixe.txt)
+USERNAME_MODE=FIXED_SINGLE
+# Username principal (si mode FIXED_SINGLE)
+EMAIL_USERNAME=m.lasaffre
+# Format de génération des usernames (si mode RANDOM_GENERATED)
+# Utilisez # pour les caractères aléatoires : # = 1 char, ## = 2 chars, etc.
+USERNAME_FORMAT=info###
+
+# CONFIGURATION DES DOMAINES D'ENVOI
+# ================================================================
+# Domaine principal d'envoi
+SENDER_DOMAIN=vialis.net
+
+# Activer la rotation des domaines d'expéditeur
+SENDER_DOMAIN_ROTATE=false
+# Fichier contenant la liste des domaines (si rotation activée)
+SENDER_DOMAIN_List=dom.txt
+# Nombre d'emails avant rotation de domaine
+EMAILS_PER_DOMAIN_ROTATION=1
+
+# CONFIGURATION DU CONTENU DES EMAILS
+# ================================================================
+# Sujet de l'email (supporte les hashtags #)
+EMAIL_SUBJECT=yituo
+# Fichier contenant le contenu HTML de l'email
+MESSAGE_FILE=message.html
+# Fichier contenant la liste des destinataires
+EMAIL_LIST_FILE=liste.txt
+# Dossier contenant les pièces jointes (optionnel)
+ATTACHMENT_DIR=attachments
+
+# CONFIGURATION DES TOKENS DE RÉFÉRENCE
+# ================================================================
+# Ajouter automatiquement un token au sujet
+ADD_TOKEN_TO_SUBJECT=True
+# Format du token (utilisez # pour les caractères aléatoires)
+# Exemples :
+# Ref-####-######## → Ref-A7K9-M3F8N2Q5
+# TOK######## → TOKA7K9M3F8
+# ####-####-#### → A7K9-M3F8-N2Q5
+TOKEN_FORMAT=####-########
+
+# CONFIGURATION DEBUG ET PERFORMANCE
+# ================================================================
+# Mode debug (affichage détaillé)
+DEBUG_MODE=false
+# Afficher les erreurs pendant l'envoi
+SHOW_ERRORS_IN_PROGRESS=false
+# Nombre maximum de tentatives par email
+MAX_RETRIES=1
+# Délai entre les tentatives (en secondes)
+RETRY_DELAY=1
+
+# EXEMPLES DE CONFIGURATION POUR DIFFÉRENTS CAS D'USAGE
+# ================================================================
+
+# Configuration 1 : Mode AUTH Séquentiel (recommandé pour débuter)
+# USE_AUTH_MODE=false
+# USE_SEQUENTIAL_MODE=true
+# SMTP_ACCOUNTS_FILE=smtp.txt
+# USE_BCC_MODE=false
+
+# Configuration 2 : Mode AUTH Simultané (pour volumes importants)
+# USE_AUTH_MODE=false
+# USE_SEQUENTIAL_MODE=false
+# MAX_SIMULTANEOUS_SMTP=5
+# USE_BCC_MODE=false
+# BCC_BATCH_SIZE=100
+
+# Configuration 3 : Mode AUTH BCC Séquentiel (équilibré)
+# USE_AUTH_MODE=false
+# USE_SEQUENTIAL_MODE=true
+# USE_BCC_MODE=false
+# BCC_BATCH_SIZE=50
+
+# Configuration 4 : Mode Normal avec Proxy et Rotation
+# USE_AUTH_MODE=false
+# USE_PROXY=true
+# PORT_ROTATE=false
+# SENDER_DOMAIN_ROTATE=false
+
+# NOTES IMPORTANTES POUR LA VERSION 4.3
+# ================================================================
+# 1. Format SMTP requis : email:password:smtp_server
+# 2. Rotation forcée des connexions activée automatiquement
+# 3. Limite de réutilisation : 10 utilisations par connexion
+# 4. Support des domaines Alwaysdata avec auto-détection
+# 5. Headers ultra-renforcés appliqués automatiquement
+# 6. Statistiques de rotation en temps réel disponibles
+
+# EXEMPLES DE COMPTES SMTP (à mettre dans smtp.txt)
+# ================================================================
+# email1@gmail.com:password1:smtp.gmail.com
+# email2@outlook.com:password2:smtp-mail.outlook.com
+# user3@alwaysdata.net:password3:smtp-user3.alwaysdata.net
+# contact@domain.com:password4:smtp.domain.com
